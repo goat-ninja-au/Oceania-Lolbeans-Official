@@ -21,6 +21,7 @@
       ["Get ranked", [["📝", "Apply or update your times", "Join the rankings or send new PBs", "apply.html", false, "application ranked pb update"], ["ℹ️", "How the rankings work", "Rules, maps and how totals are counted", "rankings.html?s=info", false, "rules info help"]]]] },
     { id: "players", label: "Players", href: "players.html", icon: "👥", isNew: true, words: "profiles cards everyone" },
     { id: "records", label: "Records", href: "rankings.html?s=records", icon: "⏱️", words: "or wr world record" },
+    { id: "world", label: "World", href: "leaderboards.html", icon: "🌏", isNew: true, words: "world leaderboards top 30 lolbeans racetime global" },
     { id: "tour", label: "Tournaments", cols: [
       ["Oceania Championships", [["🏆", "Oceania Championships 2026", "The top 10 battle it out in December", CHAMPS, false, "championships december top 10", true]]],
       ["On this site", [["🏟️", "Tournaments", "Upcoming and past events", "index.html#tournaments", false, "events comp"], ["👑", "Past champions", "Everyone who has won", "rankings.html?s=fame", false, "winners"]]]] },
@@ -36,6 +37,7 @@
   var file = (location.pathname.split("/").pop() || "index.html").toLowerCase(), qs = new URLSearchParams(location.search), sec = qs.get("s") || "";
   function activeGroup() {
     if (file === "players.html") return "players";
+    if (file === "leaderboards.html") return "world";
     if (/^(rankings|rankings-test)\.html$/.test(file) && /^(records|maps)$/.test(sec)) return "records";
     if (/^(rankings|rankings-test|applications|apply)\.html$/.test(file)) return "rank";
     if (/^(community|chat|join|app)\.html$/.test(file)) return "comm";
