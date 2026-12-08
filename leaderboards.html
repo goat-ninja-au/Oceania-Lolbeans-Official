@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>World Leaderboards · Oceania LOLBeans</title>
+<meta name="description" content="The live LOLBeans.io world leaderboards for every map, with Oceania players highlighted.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c2a43">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oceania LOLBeans">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: clean light-blue site matching the recoloured Academy pages. Sticky header, left-aligned hero, simple stacked sections in a 1040px column. */
+:root {
+  --bg: #c3e1f4;
+  --panel: #ffffff;
+  --panel-2: #acd3ec;
+  --line: #98c5e2;
+  --text: #0c2a43;
+  --muted: #3a5a73;
+  --blue: #1478c2;
+  --blue-hover: #0f62a0;
+  --green: #3fb80a;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; font-weight: 800; }
+p { margin: 0; max-width: 62ch; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+/* Header */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(195,225,244,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 1.05rem; }
+.brand img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+.brand .mark { width: 40px; height: 40px; border-radius: 8px; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; }
+nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; padding: 8px 12px; border-radius: 8px; }
+nav a:hover { color: var(--text); background: var(--panel-2); }
+
+/* Hero */
+.hero { padding-block: 88px 72px; border-bottom: 1px solid var(--line); background: radial-gradient(80% 120% at 100% 0%, rgba(20,120,194,.18), transparent 60%); }
+.hero .wrap { display: grid; gap: 22px; }
+.eyebrow { color: var(--blue); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); max-width: 16ch; }
+.hero p { font-size: 1.15rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.btn { display: inline-flex; align-items: center; font: 700 1rem var(--font); padding: 12px 20px; border-radius: 8px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-hover); }
+.btn-outline { border-color: var(--line); color: var(--text); background: transparent; }
+.btn-outline:hover { background: var(--panel-2); }
+
+/* Sections */
+section.block { padding-block: 72px; border-bottom: 1px solid var(--line); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 32px; }
+.sec-head h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.sec-head p { color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 8px rgba(12,42,67,.06); padding: 22px; display: grid; gap: 8px; align-content: start; }
+.card h3 { font-size: 1.1rem; }
+.card p { color: var(--muted); }
+
+.feature { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 4vw, 36px); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.feature .text { display: grid; gap: 10px; min-width: 0; }
+.feature h2 { font-size: clamp(1.5rem, 3.6vw, 2rem); }
+.feature p { color: var(--muted); }
+.feature.academy { border-left: 4px solid var(--green); }
+.feature.academy .eyebrow { color: var(--green); }
+.btn-green { background: var(--green); color: #0b1a02; }
+.btn-green:hover { filter: brightness(.92); }
+.note { font-size: .92rem; }
+.soon { font-weight: 800; padding: 10px 16px; border-radius: 8px; background: var(--panel-2); color: var(--muted); white-space: nowrap; }
+@media (max-width: 640px) { .feature { grid-template-columns: 1fr; } .feature .btn { justify-self: start; } }
+
+/* Join */
+.join-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; max-width: 520px; }
+.join-row .label { color: var(--muted); font-weight: 600; font-size: .9rem; }
+.join-row .name { font-weight: 800; font-size: 1.15rem; flex: 1; min-width: 0; overflow-wrap: anywhere; user-select: all; }
+.copy { font: 700 .9rem var(--font); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); cursor: pointer; }
+.copy:hover { border-color: var(--blue); }
+
+footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .9rem; }
+.soon-wrap { padding-block: 120px; text-align: center; }
+.soon-wrap .wrap { display: grid; gap: 16px; justify-items: center; }
+.soon-wrap h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); }
+.soon-wrap p { color: var(--muted); font-size: 1.1rem; }
+nav a[aria-current] { color: var(--text); background: var(--panel); }
+
+/* Dark mode (toggle in the header, shared across the site) */
+:root[data-mode="dark"] { --bg: #0d1a26; --panel: #142636; --panel-2: #1c3346; --line: #27445c; --text: #e6f1f9; --muted: #9cb6c9; --blue: #4aa8f0; --blue-hover: #6bb9f5; color-scheme: dark; }
+header { background: color-mix(in srgb, var(--bg) 92%, transparent) !important; }
+.mode { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 1.05rem; cursor: pointer; }
+.head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+nav a[aria-current] { color: var(--text); background: var(--panel); }
+
+/* ☰ menu on phones (shared across pages) */
+.menu-btn { display: none; color: var(--text); cursor: pointer; }
+/* top bar hides when you scroll down, comes back when you scroll up */
+.olb-top { transition: transform .25s ease; will-change: transform; }
+html.olb-hidden .olb-top { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px) - 2px)); }
+html.olb-hidden .sim-sum { top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.sim-sum { transition: top .25s ease; }
+@media (prefers-reduced-motion: reduce) { .olb-top, .sim-sum { transition: none; } }
+@media (max-width: 760px) {
+  .menu-btn { display: inline-grid; place-items: center; font-size: 1.2rem; }
+  .olb-top .wrap { flex-wrap: nowrap !important; gap: 8px !important; }
+  .olb-top .brand { flex: 1 1 0; min-width: 0; font-size: .95rem; line-height: 1.2; gap: 10px; margin-right: 0; }
+  .olb-top .head-right { flex-wrap: nowrap; }
+  .olb-top nav[aria-label="Main"] { display: none !important; position: absolute; left: 0; right: 0; top: 100%; z-index: 40; flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 4px max(16px, env(safe-area-inset-left, 0px)) 12px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(7,17,28,.18); max-height: calc(100vh - 70px); overflow-y: auto; }
+  .olb-top.open nav[aria-label="Main"] { display: flex !important; }
+  .olb-top nav[aria-label="Main"] a { padding: 12px; border-radius: 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  .olb-top nav[aria-label="Main"] a:last-child { border-bottom: 0; }
+}
+
+/* World leaderboards page (live from LOLBeans.io) */
+.wl-hero { padding-block: 44px 18px; }
+.wl-hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin-top: 6px; }
+.wl-hero p { color: var(--muted); font-size: 1.05rem; margin-top: 8px; }
+.live { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .9rem; color: var(--muted); font-weight: 600; }
+.live i { width: 9px; height: 9px; border-radius: 50%; background: #22a447; box-shadow: 0 0 0 4px color-mix(in srgb, #22a447 25%, transparent); }
+.live button { font: inherit; font-weight: 700; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.maps { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; position: sticky; top: 70px; z-index: 4; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.maps button { flex: none; font: inherit; font-weight: 700; font-size: .9rem; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 999px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+.maps button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.wl-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; padding: 10px 0 60px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.panel h2 { font-size: 1.15rem; padding: 16px 18px 0; }
+.panel .sub { color: var(--muted); font-size: .88rem; padding: 2px 18px 12px; }
+.tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tbl th { text-align: left; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 8px 18px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 9px 18px; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td.r { width: 52px; font-weight: 800; color: var(--muted); }
+.tbl td.t { text-align: right; font-weight: 800; white-space: nowrap; }
+.tbl td.n { overflow-wrap: anywhere; }
+.tbl tr.g1 td.r { color: #d4a017; } .tbl tr.g2 td.r { color: #8f9aa6; } .tbl tr.g3 td.r { color: #c27a3e; }
+.tbl tr.oce td { background: color-mix(in srgb, var(--blue) 13%, transparent); }
+.tbl tr.oce td.n a { font-weight: 800; color: var(--blue); text-decoration: none; }
+.tbl tr.oce td.n a:hover { text-decoration: underline; }
+.anon { color: var(--muted); font-style: italic; }
+.flag { margin-left: 6px; }
+.tbl tr.mine td { background: color-mix(in srgb, #22a447 18%, transparent); font-weight: 800; }
+.side { display: grid; gap: 18px; }
+.box { padding: 16px 18px 18px; display: grid; gap: 10px; }
+.box h2 { padding: 0; }
+.cut { display: grid; gap: 6px; }
+.cut div { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; align-items: center; font-size: .92rem; }
+.cut b { font-variant-numeric: tabular-nums; }
+.cut span.bar { height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--line) 60%, transparent); overflow: hidden; }
+.cut span.bar i { display: block; height: 100%; background: var(--blue); border-radius: 8px; }
+.me { display: flex; gap: 8px; min-width: 0; }
+.me input { flex: 1; width: 100%; min-width: 0; font: inherit; font-weight: 700; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.me button { flex: none; font: inherit; font-weight: 800; border: 0; background: var(--blue); color: #fff; border-radius: 10px; padding: 0 16px; cursor: pointer; }
+.verdict { font-weight: 700; min-height: 1.4em; }
+.verdict small { display: block; color: var(--muted); font-weight: 500; }
+.oce-best { font-size: .95rem; }
+.oce-best b { color: var(--blue); }
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 3px; margin: 0 18px 12px; }
+.seg button { font: inherit; font-weight: 700; font-size: .85rem; border: 0; background: none; color: var(--text); border-radius: 9px; padding: 5px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.ov td.m { font-weight: 800; } .ov td.m button { font: inherit; font-weight: 800; border: 0; background: none; color: var(--text); cursor: pointer; padding: 0; text-align: left; }
+.ov td.m button:hover { color: var(--blue); text-decoration: underline; }
+.ov .oc { color: var(--blue); font-weight: 700; }
+.status { color: var(--muted); text-align: center; padding: 30px 18px; }
+.credit { color: var(--muted); font-size: .85rem; padding-bottom: 30px; }
+@media (max-width: 860px) { .wl-grid { grid-template-columns: 1fr; } .side { order: -1; } }
+@media (max-width: 600px) { .maps { top: 60px; } .tbl td, .tbl th { padding-inline: 12px; } }
+</style>
+</head>
+<body style="margin:0">
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.png?v=2" alt="" onerror="var s=document.createElement('span');s.className='mark';s.textContent='OL';this.replaceWith(s)">Oceania LOLBeans Official</a>
+    <div class="head-right">
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="rankings.html" id="nav-rankings">Rankings</a>
+      <a href="rankings.html?s=records" id="nav-records">Records</a>
+      <a href="rankings.html?s=fame" id="nav-halloffame">Hall of Fame</a>
+      <a href="news.html">News</a>
+      <a href="academy.html">Academy</a>
+      <a href="index.html#tournaments">Tournaments</a>
+      <a href="join.html">Join</a>
+      <a href="community.html">Community</a>
+      <a href="app.html" class="nav-app">📱 Get the app</a>
+    </nav>
+    <button class="mode menu-btn" type="button" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    <button class="mode" type="button" id="mode" aria-label="Switch to dark mode" title="Dark mode">☾</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wl-hero"><div class="wrap">
+    <div class="eyebrow">Live from LOLBeans.io</div>
+    <h1>World Leaderboards</h1>
+    <p>The fastest times in the world on every map, straight from the game. Oceania players are highlighted in blue.</p>
+    <div class="live"><i></i><span id="upd">Loading…</span><button type="button" id="reload">↻ Refresh</button></div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="maps" id="maps" role="group" aria-label="Pick a map"></div>
+    <div class="wl-grid">
+      <div class="panel" id="main-panel"><p class="status">Loading the leaderboards…</p></div>
+      <div class="side" id="side"></div>
+    </div>
+    <p class="credit">Times come live from the official LOLBeans.io Racetime leaderboards (world top 30 per map). Oceania players are matched by name with the Oceania rankings, so a different in-game name might not be highlighted.</p>
+  </div></section>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <span>© Oceania LOLBeans Official</span>
+    <span>A fan community, not affiliated with the LOLBeans developers.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var b = document.getElementById("mode");
+  function setMode(dark) {
+    document.documentElement.setAttribute("data-mode", dark ? "dark" : "light");
+    b.textContent = dark ? "☀" : "☾"; b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    try { localStorage.setItem("olb-mode", dark ? "dark" : "light"); } catch (e) {}
+  }
+  b.addEventListener("click", function () { setMode(document.documentElement.getAttribute("data-mode") !== "dark"); });
+  try { if (localStorage.getItem("olb-mode") === "dark") setMode(true); } catch (e) {}
+})();
+</script>
+<script>
+// ☰ menu on phones
+(function () {
+  var mode = document.getElementById("mode"), btn = document.getElementById("menu");
+  if (!mode || !btn) return;
+  var top = mode.closest("header"); top.classList.add("olb-top");
+  function set(o) { top.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); btn.setAttribute("aria-label", o ? "Close menu" : "Open menu"); btn.textContent = o ? "✕" : "☰"; }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); set(!top.classList.contains("open")); });
+  document.addEventListener("click", function (e) { if (top.classList.contains("open") && (!top.contains(e.target) || e.target.closest("nav a"))) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  // hide the top bar while scrolling down, show it again when scrolling up
+  var lastY = window.scrollY, root = document.documentElement, ticking = false;
+  function onScroll() {
+    var y = window.scrollY, dy = y - lastY;
+    if (top.classList.contains("open") || y < top.offsetHeight + 20) root.classList.remove("olb-hidden");
+    else if (dy > 6) root.classList.add("olb-hidden");
+    else if (dy < -6) root.classList.remove("olb-hidden");
+    if (Math.abs(dy) > 6 || y < 20) lastY = y;
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  top.addEventListener("focusin", function () { root.classList.remove("olb-hidden"); });
+})();
+</script>
+<script>
+(function () {
+  // Live from LOLBeans.io (the same leaderboard the game shows). No key needed.
+  var LB = "https://s.lolbeans.io/map-leaderboard?s=&m=";
+  var SHEET = "https://docs.google.com/spreadsheets/d/18WTwgf_f_u6oxsUE9JufxDsSWvGcrwa6ev0MfU3UZXg/gviz/tq?tqx=out:csv&gid=0";
+  // [game id, name, column in the Oceania sheet (D = 3)]
+  var MAPS = [["BeaconBay", "Beacon Bay", 3], ["BoulderHill", "Boulder Hill", 4], ["CircusContest", "Circus Contest", 5], ["DevilsTrick", "Devil's Trick", 6], ["EscapeTsunami", "Escape Tsunami", 7], ["FastRace", "Dash Cup", 8], ["FloorIsLava", "Lava Lake", 9], ["GravityGates", "Gravity Gates", 10], ["HammerVille", "Hammer Ville", 11], ["JungleTemple", "Jungle Temple", 12], ["KittieKegs", "Kittie Kegs", 13], ["MechaMaze", "Mecha Maze", 14], ["MillValley", "Mill Valley", 15], ["MonsterManor", "Monster Manor", 16], ["NastySeals", "Nasty Seals", 17], ["NeonCity", "Neon City", 18], ["PolarPath", "Polar Path", 19], ["RedLightGreenLight", "1-2-3 Red Light", 20], ["RicketyRun", "Rickety Run", 21], ["RiskyCliffs", "Risky Cliffs", 22], ["SharkPark", "Shark Park", 23], ["SillySlide", "Silly Slide", 24], ["SpikySlopes", "Spiky Slopes", 25], ["SplashDash", "Splash Dash", 26], ["TrickyTraps", "Tricky Traps", 27], ["TumbleTown", "Tumble Town", 28], ["UFOAttack", "UFO Attack", 29]];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var key = function (n) { return String(n || "").toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)/g, "").replace(/[^a-z0-9]/g, ""); };
+  var t3 = function (x) { return isFinite(x) ? (+x).toFixed(3) + "s" : "–"; };
+  var S = { map: "", data: {}, oce: {}, oceList: [], sheetCols: {}, onlyOce: false, at: 0 };
+  function parseCSV(t) {
+    var R = [], r = [], f = "", q = false;
+    for (var i = 0; i < t.length; i++) { var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true; else if (c === ",") { r.push(f); f = ""; } else if (c === "\n") { r.push(f); R.push(r); r = []; f = ""; } else if (c !== "\r") f += c; }
+    r.push(f); R.push(r); return R;
+  }
+  // Oceania players (from the rankings sheet) so they can be highlighted
+  var sheetP = fetch(SHEET).then(function (r) { return r.text(); }).then(function (t) {
+    var rows = parseCSV(t), started = false;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], name = String(r[2] || "").trim(), place = String(r[1] || "").trim();
+      if (/^\d+$/.test(place) && name && !/record times/i.test(name)) {
+        started = true; var p = { name: name, place: +place, nz: /nz/i.test(r[0] || ""), times: r };
+        S.oceList.push(p); if (key(name)) S.oce[key(name)] = p;
+      } else if (started && !name) break;
+    }
+  }).catch(function () {});
+  function oceOf(name) {
+    var k = key(name); if (!k) return null;
+    if (S.oce[k]) return S.oce[k];
+    for (var o in S.oce) if (o.length >= 5 && (k.indexOf(o) === 0 || k.slice(-o.length) === o)) return S.oce[o];
+    return null;
+  }
+  function load(id, fresh) {
+    if (S.data[id] && !fresh) return Promise.resolve(S.data[id]);
+    return fetch(LB + encodeURIComponent(id), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { S.data[id] = { top: (j.values || []).map(function (v) { return { name: String(v[0] || ""), time: +v[2] }; }), buckets: j.buckets || [] }; S.at = Date.now(); stamp(); return S.data[id]; });
+  }
+  function stamp() { $("upd").textContent = S.at ? "Live · updated " + new Date(S.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "Loading…"; }
+  function chips() {
+    $("maps").innerHTML = '<button type="button" data-m="" aria-pressed="' + (S.map === "") + '">🌏 All maps</button>' + MAPS.map(function (m) { return '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (S.map === m[0]) + '">' + esc(m[1]) + "</button>"; }).join("");
+    var cur = $("maps").querySelector('[aria-pressed="true"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+  function nameCell(e) {
+    var o = oceOf(e.name);
+    if (!e.name) return '<span class="anon">Player</span>';
+    return o ? '<a href="rankings.html?player=' + encodeURIComponent(o.name) + '" title="Oceania #' + o.place + " · " + esc(o.name) + '">' + esc(e.name) + '</a><span class="flag">' + (o.nz ? "🇳🇿" : "🇦🇺") + "</span>" : esc(e.name);
+  }
+  function oceBest(m) {   // fastest Oceania time on this map, from the Oceania rankings
+    var best = null; S.oceList.forEach(function (p) { var v = parseFloat(p.times[m[2]]); if (isFinite(v) && v < 60 && (!best || v < best.t)) best = { p: p, t: v }; });
+    return best;
+  }
+  function placeFor(t, d) {   // where a time would land on the world board
+    var top = d.top, n = 0; for (var i = 0; i < top.length; i++) if (top[i].time < t - 0.0005) n++;
+    if (n < top.length || (top.length && t <= top[top.length - 1].time + 0.0005)) return { rank: n + 1, text: "World #" + (n + 1) };
+    var b = d.buckets.slice().sort(function (x, y) { return x[0] - y[0]; }).find(function (x) { return t <= x[1] + 0.0005; });
+    return b ? { text: "World top " + b[0] + "%" } : { text: "Outside the top 50%" };
+  }
+  function drawMap(m, d) {
+    var rows = d.top.map(function (e, i) { return { e: e, i: i, o: oceOf(e.name) }; }).filter(function (x) { return !S.onlyOce || x.o; });
+    var oc = d.top.filter(function (e) { return oceOf(e.name); }).length;
+    $("main-panel").innerHTML = "<h2>" + esc(m[1]) + ' · world top 30</h2><p class="sub">' + (oc ? "🇦🇺🇳🇿 " + oc + " Oceania player" + (oc === 1 ? "" : "s") + " in the world top 30" : "No Oceania players in the world top 30 yet") + "</p>" +
+      '<div class="seg" role="group" aria-label="Show"><button type="button" data-oce="0" aria-pressed="' + !S.onlyOce + '">Everyone</button><button type="button" data-oce="1" aria-pressed="' + S.onlyOce + '">Oceania only</button></div>' +
+      (rows.length ? '<table class="tbl"><thead><tr><th>#</th><th>Player</th><th style="text-align:right">Time</th></tr></thead><tbody>' + rows.map(function (x) {
+        return '<tr class="' + (x.i < 3 ? "g" + (x.i + 1) : "") + (x.o ? " oce" : "") + '"><td class="r">' + (x.i < 3 ? ["🥇", "🥈", "🥉"][x.i] : x.i + 1) + '</td><td class="n">' + nameCell(x.e) + '</td><td class="t">' + t3(x.e.time) + "</td></tr>";
+      }).join("") + "</tbody></table>" : '<p class="status">No Oceania players in the world top 30 on this map.</p>');
+    var cuts = d.buckets.slice().sort(function (x, y) { return x[0] - y[0]; }), wr = d.top[0] ? d.top[0].time : 0, worst = cuts.length ? cuts[cuts.length - 1][1] : 0;
+    var ob = oceBest(m), op = ob ? placeFor(ob.t, d) : null;
+    $("side").innerHTML =
+      '<div class="panel box"><h2>🌏 Oceania vs the world</h2>' + (ob ? '<p class="oce-best">Best Oceania time: <b>' + t3(ob.t) + "</b> by " + esc(ob.p.name) + " " + (ob.p.nz ? "🇳🇿" : "🇦🇺") + "<br>" + (op.rank === 1 ? "That's the <b>world record</b> 👑" : "That's <b>" + op.text + "</b>" + (wr ? ", " + (ob.t - wr).toFixed(3) + "s off the world #1." : ".")) + "</p>" : '<p class="oce-best">No Oceania time on this map yet.</p>') + "</div>" +
+      '<div class="panel box"><h2>⏱️ Where does my time rank?</h2><form class="me" id="me"><input id="my" inputmode="decimal" placeholder="Your PB, like ' + (cuts[1] ? cuts[1][1].toFixed(3) : "34.350") + '" aria-label="Your time in seconds"><button>Check</button></form><p class="verdict" id="verdict"></p></div>' +
+      '<div class="panel box"><h2>📊 Times you need</h2><div class="cut">' + cuts.map(function (b) { var w = worst > wr ? Math.max(6, Math.round(100 * (worst - b[1]) / (worst - wr))) : 50; return "<div><span>Top " + b[0] + '%</span><span class="bar"><i style="width:' + w + '%"></i></span><b>' + t3(b[1]) + "</b></div>"; }).join("") + "</div></div>";
+  }
+  function drawAll() {
+    var html = '<h2>🌏 World #1 on every map</h2><p class="sub">Tap a map to see its full top 30.</p><table class="tbl ov"><thead><tr><th>Map</th><th>World #1</th><th style="text-align:right">Time</th><th style="text-align:right">🇦🇺🇳🇿 in top 30</th></tr></thead><tbody>', oceCount = 0, oceOne = 0;
+    MAPS.forEach(function (m) {
+      var d = S.data[m[0]]; if (!d) { html += '<tr><td class="m">' + esc(m[1]) + '</td><td colspan="3" class="anon">loading…</td></tr>'; return; }
+      var w = d.top[0] || {}, oc = d.top.filter(function (e) { return oceOf(e.name); }).length, o1 = w.name && oceOf(w.name);
+      oceCount += oc ? 1 : 0; if (o1) oceOne++;
+      html += '<tr class="' + (o1 ? "oce" : "") + '"><td class="m"><button type="button" data-m="' + m[0] + '">' + esc(m[1]) + '</button></td><td class="n">' + nameCell(w) + '</td><td class="t">' + t3(w.time) + '</td><td class="t oc">' + (oc || "–") + "</td></tr>";
+    });
+    $("main-panel").innerHTML = html + "</tbody></table>";
+    var all = MAPS.filter(function (m) { return S.data[m[0]]; }).length;
+    $("side").innerHTML = '<div class="panel box"><h2>🇦🇺🇳🇿 Oceania on the world boards</h2><p class="oce-best"><b>' + oceOne + "</b> world #1" + (oceOne === 1 ? "" : "s") + " held by Oceania players<br><b>" + oceCount + "</b> of " + all + " maps have an Oceania player in the world top 30</p></div>" +
+      '<div class="panel box"><h2>How it works</h2><p class="oce-best" style="color:var(--muted)">These are the same Racetime leaderboards you see in LOLBeans.io, loaded live. Pick a map for its full top 30, the times you need for the top 1%, 5%, 10%, 20% and 50%, and to check where your PB would rank.</p></div>';
+  }
+  function show(id, fresh) {
+    S.map = id; chips();
+    try { history.replaceState(null, "", id ? "?map=" + id : location.pathname); } catch (e) {}
+    if (!id) { drawAll(); MAPS.forEach(function (m) { load(m[0], fresh).then(function () { if (S.map === "") drawAll(); }).catch(function () {}); }); return; }
+    var m = MAPS.find(function (x) { return x[0] === id; }); if (!m) return show("");
+    $("main-panel").innerHTML = '<p class="status">Loading ' + esc(m[1]) + "…</p>";
+    load(id, fresh).then(function (d) { if (S.map === id) sheetP.then(function () { drawMap(m, d); }); })
+      .catch(function () { $("main-panel").innerHTML = '<p class="status">LOLBeans.io didn\'t answer. Try ↻ Refresh in a minute.</p>'; });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-m]"); if (b) { show(b.dataset.m); window.scrollTo({ top: $("maps").offsetTop - 80, behavior: "smooth" }); return; }
+    var o = e.target.closest("[data-oce]"); if (o) { S.onlyOce = o.dataset.oce === "1"; var m = MAPS.find(function (x) { return x[0] === S.map; }); if (m) drawMap(m, S.data[m[0]]); }
+  });
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "me") return; e.preventDefault();
+    var t = parseFloat(String($("my").value).replace(",", ".")), d = S.data[S.map]; if (!d) return;
+    if (!(t > 0 && t < 600)) { $("verdict").textContent = "Type a time in seconds, like 34.350"; return; }
+    var p = placeFor(t, d), wr = d.top[0] ? d.top[0].time : t;
+    $("verdict").innerHTML = (p.rank === 1 ? "👑 " : p.rank ? "🔥 " : "📈 ") + esc(p.text) + "<small>" + (t < wr - 0.0005 ? "That would be a new world record!" : t <= wr + 0.0005 ? "That ties the world record!" : (t - wr).toFixed(3) + "s off the world #1") + "</small>";
+  });
+  $("reload").addEventListener("click", function () { S.data = {}; show(S.map, true); });
+  var q = new URLSearchParams(location.search).get("map");
+  sheetP.then(function () { if (S.map === "") drawAll(); });
+  show(q && MAPS.some(function (m) { return m[0] === q; }) ? q : "");
+})();
+</script>
+<script type="module" src="auth-widget.js?v=7"></script>
+<script src="site-nav.js?v=5" defer></script>
+</body>
+</html>
